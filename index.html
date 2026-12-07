@@ -1,0 +1,131 @@
+
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard de Clima</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Dashboard de Clima</h1>
+        <p>Consulta el clima de cualquier ciudad</p>
+    </header>
+
+    <main class="container">
+
+        <section class="search-section">
+
+            <form id="search-form">
+
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Escribe una ciudad..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="search-button">
+                    Buscar
+                </button>
+
+            </form>
+
+            <div id="city-results"></div>
+
+            <div class="unit-selector">
+                <button type="button" id="celsius-button">
+                    °C
+                </button>
+
+                <button type="button" id="fahrenheit-button">
+                    °F
+                </button>
+            </div>
+
+        </section>
+
+        <div id="status-message"></div>
+
+        <section class="dashboard">
+
+            <article id="weather-card" class="weather-card">
+
+                <div class="weather-header">
+                    <h2 id="city-name">Ciudad</h2>
+                    <p id="city-location">Región, País</p>
+                </div>
+
+                <div class="weather-information">
+
+                    <h3 id="temperature">-- °C</h3>
+
+                    <p id="weather-description">
+                        Estado del clima
+                    </p>
+
+                    <p id="wind-speed">
+                        Viento: -- km/h
+                    </p>
+
+                    <p id="measurement-time">
+                        Hora de medición: --
+                    </p>
+
+                </div>
+
+                <div class="temperature-legend">
+
+                    <h3>Rangos de temperatura</h3>
+
+                    <div class="legend-item cold">
+                        <span></span>
+                        Frío: 10 °C o menos
+                    </div>
+
+                    <div class="legend-item mild">
+                        <span></span>
+                        Templado: 11 °C a 20 °C
+                    </div>
+
+                    <div class="legend-item warm">
+                        <span></span>
+                        Cálido: 21 °C a 28 °C
+                    </div>
+
+                    <div class="legend-item hot">
+                        <span></span>
+                        Caluroso: 29 °C o más
+                    </div>
+
+                </div>
+
+            </article>
+
+            <aside class="history-section">
+
+                <h2>Historial de búsquedas</h2>
+
+                <ul id="history-list">
+                    <!-- Aquí aparecerán las ciudades consultadas -->
+                </ul>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Dashboard de Clima - Proyecto Frontend</p>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+
+</body>
+</html>
