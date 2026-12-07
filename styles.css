@@ -1,0 +1,356 @@
+
+/* =================================
+   1. CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #123B66;
+    --secondary-color: #2563EB;
+    --background-color: #F1F5F9;
+    --text-color: #1E293B;
+    --white-color: #FFFFFF;
+    --border-color: #E2E8F0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+
+/* =================================
+   2. ENCABEZADO
+================================= */
+
+.header {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 25px 40px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+
+/* =================================
+   3. CONTENEDOR PRINCIPAL
+================================= */
+
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 35px auto;
+}
+
+
+/* =================================
+   4. BUSCADOR
+================================= */
+
+.search-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+#search-form {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+}
+
+#city-input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+#city-input:focus {
+    border-color: var(--secondary-color);
+}
+
+#search-button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#search-button:hover {
+    background-color: #1D4ED8;
+}
+
+
+/* =================================
+   5. SELECTOR DE TEMPERATURA
+================================= */
+
+.unit-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.unit-selector button {
+    padding: 12px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--white-color);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.unit-selector button:hover {
+    background-color: #DBEAFE;
+}
+
+
+/* =================================
+   6. MENSAJES
+================================= */
+
+#status-message {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+
+/* =================================
+   7. DISTRIBUCIÓN DEL DASHBOARD
+================================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* =================================
+   8. TARJETA PRINCIPAL DEL CLIMA
+================================= */
+
+.weather-card {
+    background-color: var(--white-color);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease;
+}
+
+.weather-header h2 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.weather-header p {
+    color: #64748B;
+    margin-bottom: 25px;
+}
+
+.weather-information h3 {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.weather-information p {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+
+/* =================================
+   9. COLORES SEGÚN TEMPERATURA
+================================= */
+
+.weather-card.cold {
+    background-color: #DBEAFE;
+    border-color: #2563EB;
+}
+
+.weather-card.mild {
+    background-color: #CCFBF1;
+    border-color: #0D9488;
+}
+
+.weather-card.warm {
+    background-color: #FFEDD5;
+    border-color: #EA8A18;
+}
+
+.weather-card.hot {
+    background-color: #FEE2E2;
+    border-color: #DC2626;
+}
+
+
+/* =================================
+   10. LEYENDA DE TEMPERATURAS
+================================= */
+
+.temperature-legend {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.temperature-legend h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.legend-item span {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
+.legend-item.cold span {
+    background-color: #2563EB;
+}
+
+.legend-item.mild span {
+    background-color: #0D9488;
+}
+
+.legend-item.warm span {
+    background-color: #EA8A18;
+}
+
+.legend-item.hot span {
+    background-color: #DC2626;
+}
+
+
+/* =================================
+   11. HISTORIAL
+================================= */
+
+.history-section {
+    background-color: var(--white-color);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border-color);
+}
+
+.history-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#history-list {
+    list-style: none;
+}
+
+#history-list li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+/* =================================
+   12. PIE DE PÁGINA
+================================= */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748B;
+    font-size: 13px;
+}
+
+
+/* =================================
+   13. DISEÑO RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 22px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .search-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #search-form {
+        width: 100%;
+    }
+
+    .unit-selector {
+        justify-content: flex-end;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-information h3 {
+        font-size: 45px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    #search-form {
+        flex-direction: column;
+    }
+
+    #search-button {
+        width: 100%;
+    }
+
+    .weather-card {
+        padding: 22px;
+    }
+
+    .history-section {
+        padding: 20px;
+    }
+
+}
