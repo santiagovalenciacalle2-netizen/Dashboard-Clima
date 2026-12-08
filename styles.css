@@ -354,3 +354,56 @@ body {
     }
 
 }
+
+/* Resultados de búsqueda de ciudades */
+
+#city-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#city-results h3 {
+    font-size: 16px;
+}
+
+.city-result {
+    padding: 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background-color: white;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.city-result:hover {
+    background-color: #DBEAFE;
+    border-color: #2563EB;
+}
+
+/* Mensajes de la aplicación */
+
+#status-message {
+    padding: 8px 0;
+}
+
+#status-message.error {
+    color: #DC2626;
+}
+
+#status-message.success {
+    color: #15803D;
+}
+
+#status-message.info {
+    color: #2563EB;
+}
+
+/* Estado del botón */
+
+#search-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
