@@ -402,3 +402,70 @@ body {
 .unit-selector {
     order: 2;
 }
+/* Unidad de temperatura seleccionada */
+
+.unit-selector button.active {
+    background-color: #123B66;
+    color: white;
+    border-color: #123B66;
+}
+
+/* Historial */
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.history-city {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #123B66;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.history-city:hover {
+    text-decoration: underline;
+}
+
+.delete-history {
+    border: none;
+    background-color: #FEE2E2;
+    color: #DC2626;
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.delete-history:hover {
+    background-color: #FECACA;
+}
+
+/* Botón de unidad seleccionado */
+
+.unit-selector button.active {
+    background-color: #123B66;
+    color: white;
+    border-color: #123B66;
+}
+
+/* Mensajes */
+
+#status-message.error {
+    color: #DC2626;
+}
+
+#status-message.success {
+    color: #15803D;
+}
+
+#status-message.info {
+    color: #2563EB;
+}

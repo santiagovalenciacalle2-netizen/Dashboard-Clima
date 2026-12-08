@@ -4,28 +4,32 @@ import {
     getCurrentWeather
 } from "../api/weatherApi.js";
 
-// Buscar ciudades y comprobar que existan resultados
+
+// Buscar ciudades
 export async function findCities(cityName) {
 
     const name = cityName.trim();
 
     if (name.length < 2) {
-        throw new Error("Escribe al menos 2 caracteres.");
+
+        throw new Error(
+            "Escribe al menos 2 caracteres."
+        );
+
     }
 
-    const cities = await searchCities(name);
+    return await searchCities(name);
 
-    return cities;
 }
 
-// Obtener el clima de una ciudad seleccionada
+
+// Consultar el clima de una ciudad
 export async function loadCityWeather(city, unit = "celsius") {
 
-    const weather = await getCurrentWeather(
+    return await getCurrentWeather(
         city.latitude,
         city.longitude,
         unit
     );
 
-    return weather;
 }

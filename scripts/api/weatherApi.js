@@ -1,21 +1,21 @@
 
 import { API_CONFIG } from "../config.js";
 
-// Buscar ciudades por su nombre
+// Buscar ciudades mediante la API de geocodificación
 export async function searchCities(cityName) {
-
-    const parameters = new URLSearchParams({
+    const params = new URLSearchParams({
         name: cityName,
-        count: 10,
-        language: "es"
+        count: "10",
+        language: "es",
+        format: "json"
     });
 
-    const url = `${API_CONFIG.GEOCODING_URL}?${parameters}`;
-
-    const response = await fetch(url);
+    const response = await fetch(
+        `${API_CONFIG.GEOCODING_URL}?${params}`
+    );
 
     if (!response.ok) {
-        throw new Error("Error al buscar la ciudad");
+        throw new Error("Error al buscar ciudades");
     }
 
     const data = await response.json();
@@ -24,9 +24,12 @@ export async function searchCities(cityName) {
 }
 
 // Consultar el clima actual de una ciudad
-export async function getCurrentWeather(latitude, longitude, unit = "celsius") {
-
-    const parameters = new URLSearchParams({
+export async function getCurrentWeather(
+    latitude,
+    longitude,
+    unit = "celsius"
+) {
+    const params = new URLSearchParams({
         latitude: latitude,
         longitude: longitude,
         current: "temperature_2m,weather_code,wind_speed_10m",
@@ -35,15 +38,13 @@ export async function getCurrentWeather(latitude, longitude, unit = "celsius") {
         timezone: "auto"
     });
 
-    const url = `${API_CONFIG.WEATHER_URL}?${parameters}`;
-
-    const response = await fetch(url);
+    const response = await fetch(
+        `${API_CONFIG.WEATHER_URL}?${params}`
+    );
 
     if (!response.ok) {
         throw new Error("Error al consultar el clima");
     }
 
-    const data = await response.json();
-
-    return data;
+    return await response.json();
 }
