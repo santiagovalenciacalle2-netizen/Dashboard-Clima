@@ -357,10 +357,16 @@ body {
 
 /* Resultados de búsqueda de ciudades */
 
+
+/* Resultados de búsqueda de ciudades */
+
 #city-results {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
+    flex-basis: 100%;
+    order: 3;
     margin-bottom: 20px;
 }
 
@@ -383,27 +389,16 @@ body {
     border-color: #2563EB;
 }
 
-/* Mensajes de la aplicación */
+/* Distribución del buscador */
 
-#status-message {
-    padding: 8px 0;
+.search-section {
+    flex-wrap: wrap;
 }
 
-#status-message.error {
-    color: #DC2626;
+#search-form {
+    order: 1;
 }
 
-#status-message.success {
-    color: #15803D;
-}
-
-#status-message.info {
-    color: #2563EB;
-}
-
-/* Estado del botón */
-
-#search-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.unit-selector {
+    order: 2;
 }

@@ -1,3 +1,6 @@
+import {
+    getTemperatureCategory
+} from "../utils/weatherUtils.js";
 
 const cityResults = document.getElementById("city-results");
 const statusMessage = document.getElementById("status-message");
@@ -69,6 +72,27 @@ export function setLoading(isLoading) {
 export function renderWeather(city, weather, description, unit) {
 
     const current = weather.current;
+
+// Obtener la temperatura actual en Celsius
+const temperatureCelsius = current.temperature_2m;
+
+// Identificar el rango de temperatura
+const temperatureCategory =
+    getTemperatureCategory(temperatureCelsius);
+
+// Obtener la tarjeta del clima
+const weatherCard = document.getElementById("weather-card");
+
+// Eliminar las clases anteriores
+weatherCard.classList.remove(
+    "cold",
+    "mild",
+    "warm",
+    "hot"
+);
+
+// Aplicar la nueva clase
+weatherCard.classList.add(temperatureCategory);
 
     const symbol = unit === "celsius" ? "°C" : "°F";
 

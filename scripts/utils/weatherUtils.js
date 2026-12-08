@@ -45,3 +45,21 @@ export function getWeatherDescription(code) {
 
     return descriptions[code] || "Estado del clima desconocido";
 }
+
+// Determinar la categoría según la temperatura en Celsius
+export function getTemperatureCategory(temperature) {
+
+    if (temperature <= 10) {
+        return "cold";
+    }
+
+    if (temperature <= 20) {
+        return "mild";
+    }
+
+    if (temperature <= 28) {
+        return "warm";
+    }
+
+    return "hot";
+}
