@@ -1,7 +1,7 @@
 
-/* =================================
+/* ==========================================
    1. CONFIGURACIÓN GENERAL
-================================= */
+========================================== */
 
 * {
     margin: 0;
@@ -10,355 +10,176 @@
 }
 
 :root {
-    --primary-color: #123B66;
+    --primary-color: #0B1F3A;
     --secondary-color: #2563EB;
-    --background-color: #F1F5F9;
-    --text-color: #1E293B;
+    --accent-color: #38BDF8;
+    --background-color: #081426;
+    --surface-color: #12243B;
+    --text-color: #F1F5F9;
+    --muted-color: #9FB0C5;
     --white-color: #FFFFFF;
-    --border-color: #E2E8F0;
+    --border-color: rgba(255, 255, 255, 0.10);
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: var(--background-color);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 5%, rgba(37, 99, 235, 0.22), transparent 35%),
+        radial-gradient(ellipse at 90% 80%, rgba(14, 165, 233, 0.12), transparent 35%),
+        var(--background-color);
     color: var(--text-color);
     min-height: 100vh;
+    line-height: 1.5;
 }
 
 
-/* =================================
+/* ==========================================
    2. ENCABEZADO
-================================= */
+========================================== */
 
 .header {
-    background-color: var(--primary-color);
+    background: linear-gradient(115deg, #102C50, #123F78 60%, #075985);
     color: var(--white-color);
-    padding: 25px 40px;
+    padding: 30px 6%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
 }
 
 .header h1 {
-    font-size: 28px;
-    margin-bottom: 8px;
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin-bottom: 5px;
 }
 
 .header p {
-    color: #CBD5E1;
+    color: #C5D8EE;
     font-size: 14px;
 }
 
 
-/* =================================
+/* ==========================================
    3. CONTENEDOR PRINCIPAL
-================================= */
+========================================== */
 
 .container {
-    max-width: 1200px;
+    max-width: 1250px;
     width: 90%;
-    margin: 35px auto;
+    margin: 45px auto;
 }
 
 
-/* =================================
+/* ==========================================
    4. BUSCADOR
-================================= */
+========================================== */
 
 .search-section {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 25px;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
 }
 
 #search-form {
     display: flex;
     flex: 1;
-    gap: 10px;
+    min-width: 250px;
+    gap: 12px;
+    order: 1;
 }
 
 #city-input {
     flex: 1;
-    padding: 14px;
+    min-width: 0;
+    padding: 15px 18px;
     border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: 13px;
+    background: rgba(18, 36, 59, 0.9);
+    color: var(--white-color);
     font-size: 15px;
     outline: none;
+    transition: 0.25s ease;
+}
+
+#city-input::placeholder {
+    color: #91A4BA;
 }
 
 #city-input:focus {
-    border-color: var(--secondary-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
 }
 
 #search-button {
     padding: 14px 25px;
     border: none;
-    border-radius: 10px;
-    background-color: var(--secondary-color);
+    border-radius: 13px;
+    background: linear-gradient(135deg, #2563EB, #0284C7);
     color: var(--white-color);
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
+    transition: 0.25s ease;
 }
 
 #search-button:hover {
-    background-color: #1D4ED8;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(37, 99, 235, 0.35);
+}
+
+#search-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
 }
 
 
-/* =================================
-   5. SELECTOR DE TEMPERATURA
-================================= */
+/* ==========================================
+   5. SELECTOR CELSIUS / FAHRENHEIT
+========================================== */
 
 .unit-selector {
     display: flex;
     gap: 8px;
+    padding: 5px;
+    background: rgba(18, 36, 59, 0.9);
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    order: 2;
 }
 
 .unit-selector button {
-    padding: 12px 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background-color: var(--white-color);
+    padding: 10px 17px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #B7C7D9;
+    font-weight: 700;
     cursor: pointer;
-    font-weight: bold;
+    transition: 0.25s ease;
 }
 
 .unit-selector button:hover {
-    background-color: #DBEAFE;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.unit-selector button.active {
+    background: var(--secondary-color);
+    color: white;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
 }
 
 
-/* =================================
-   6. MENSAJES
-================================= */
-
-#status-message {
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-
-/* =================================
-   7. DISTRIBUCIÓN DEL DASHBOARD
-================================= */
-
-.dashboard {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 25px;
-    align-items: start;
-}
-
-
-/* =================================
-   8. TARJETA PRINCIPAL DEL CLIMA
-================================= */
-
-.weather-card {
-    background-color: var(--white-color);
-    padding: 30px;
-    border-radius: 18px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-    border: 1px solid var(--border-color);
-    transition: background-color 0.3s ease;
-}
-
-.weather-header h2 {
-    font-size: 28px;
-    margin-bottom: 6px;
-}
-
-.weather-header p {
-    color: #64748B;
-    margin-bottom: 25px;
-}
-
-.weather-information h3 {
-    font-size: 55px;
-    margin-bottom: 10px;
-}
-
-.weather-information p {
-    margin-bottom: 12px;
-    font-size: 16px;
-}
-
-
-/* =================================
-   9. COLORES SEGÚN TEMPERATURA
-================================= */
-
-.weather-card.cold {
-    background-color: #DBEAFE;
-    border-color: #2563EB;
-}
-
-.weather-card.mild {
-    background-color: #CCFBF1;
-    border-color: #0D9488;
-}
-
-.weather-card.warm {
-    background-color: #FFEDD5;
-    border-color: #EA8A18;
-}
-
-.weather-card.hot {
-    background-color: #FEE2E2;
-    border-color: #DC2626;
-}
-
-
-/* =================================
-   10. LEYENDA DE TEMPERATURAS
-================================= */
-
-.temperature-legend {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.temperature-legend h3 {
-    font-size: 17px;
-    margin-bottom: 15px;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-size: 14px;
-}
-
-.legend-item span {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-}
-
-.legend-item.cold span {
-    background-color: #2563EB;
-}
-
-.legend-item.mild span {
-    background-color: #0D9488;
-}
-
-.legend-item.warm span {
-    background-color: #EA8A18;
-}
-
-.legend-item.hot span {
-    background-color: #DC2626;
-}
-
-
-/* =================================
-   11. HISTORIAL
-================================= */
-
-.history-section {
-    background-color: var(--white-color);
-    padding: 25px;
-    border-radius: 18px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-    border: 1px solid var(--border-color);
-}
-
-.history-section h2 {
-    font-size: 20px;
-    margin-bottom: 20px;
-}
-
-#history-list {
-    list-style: none;
-}
-
-#history-list li {
-    padding: 13px 0;
-    border-bottom: 1px solid var(--border-color);
-}
-
-
-/* =================================
-   12. PIE DE PÁGINA
-================================= */
-
-.footer {
-    text-align: center;
-    padding: 25px;
-    color: #64748B;
-    font-size: 13px;
-}
-
-
-/* =================================
-   13. DISEÑO RESPONSIVE
-================================= */
-
-@media (max-width: 768px) {
-
-    .header {
-        padding: 22px;
-    }
-
-    .container {
-        width: 92%;
-        margin: 25px auto;
-    }
-
-    .search-section {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    #search-form {
-        width: 100%;
-    }
-
-    .unit-selector {
-        justify-content: flex-end;
-    }
-
-    .dashboard {
-        grid-template-columns: 1fr;
-    }
-
-    .weather-information h3 {
-        font-size: 45px;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .header h1 {
-        font-size: 23px;
-    }
-
-    #search-form {
-        flex-direction: column;
-    }
-
-    #search-button {
-        width: 100%;
-    }
-
-    .weather-card {
-        padding: 22px;
-    }
-
-    .history-section {
-        padding: 20px;
-    }
-
-}
-
-/* Resultados de búsqueda de ciudades */
-
-
-/* Resultados de búsqueda de ciudades */
+/* ==========================================
+   6. RESULTADOS DE BÚSQUEDA
+========================================== */
 
 #city-results {
     display: flex;
@@ -371,46 +192,243 @@ body {
 }
 
 #city-results h3 {
+    color: #DCEBFA;
     font-size: 16px;
+    margin-bottom: 3px;
 }
 
 .city-result {
-    padding: 14px;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    background-color: white;
+    padding: 15px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-color);
+    color: #E2E8F0;
     text-align: left;
     cursor: pointer;
     font-size: 14px;
+    transition: 0.2s ease;
 }
 
 .city-result:hover {
-    background-color: #DBEAFE;
-    border-color: #2563EB;
+    background: #1C3D60;
+    border-color: var(--accent-color);
+    transform: translateX(4px);
 }
 
-/* Distribución del buscador */
 
-.search-section {
-    flex-wrap: wrap;
+/* ==========================================
+   7. MENSAJES DEL SISTEMA
+========================================== */
+
+#status-message {
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 10px;
 }
 
-#search-form {
-    order: 1;
+#status-message.error {
+    color: #FCA5A5;
+    background: rgba(220, 38, 38, 0.12);
 }
 
-.unit-selector {
-    order: 2;
-}
-/* Unidad de temperatura seleccionada */
-
-.unit-selector button.active {
-    background-color: #123B66;
-    color: white;
-    border-color: #123B66;
+#status-message.success {
+    color: #86EFAC;
+    background: rgba(22, 163, 74, 0.12);
 }
 
-/* Historial */
+#status-message.info {
+    color: #7DD3FC;
+    background: rgba(2, 132, 199, 0.12);
+}
+
+
+/* ==========================================
+   8. DISTRIBUCIÓN DEL DASHBOARD
+========================================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* ==========================================
+   9. TARJETA PRINCIPAL DEL CLIMA
+========================================== */
+
+.weather-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #172E4B, #10243C);
+    padding: 35px;
+    border-radius: 22px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+    transition: background 0.35s ease, border-color 0.35s ease;
+    animation: appear 0.5s ease;
+}
+
+.weather-card::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -90px;
+    top: -100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.weather-header {
+    position: relative;
+    z-index: 1;
+}
+
+.weather-header h2 {
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.weather-header p {
+    color: #B6C8DC;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.weather-information {
+    position: relative;
+    z-index: 1;
+}
+
+.weather-information h3 {
+    font-size: clamp(55px, 8vw, 78px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.weather-information p {
+    margin-bottom: 13px;
+    font-size: 16px;
+    color: #DCEBFA;
+}
+
+
+/* ==========================================
+   10. COLORES SEGÚN TEMPERATURA
+========================================== */
+
+.weather-card.cold {
+    background: linear-gradient(135deg, #153B69, #102849);
+    border-color: #3B82F6;
+}
+
+.weather-card.mild {
+    background: linear-gradient(135deg, #11534F, #123A42);
+    border-color: #2DD4BF;
+}
+
+.weather-card.warm {
+    background: linear-gradient(135deg, #78421D, #482E24);
+    border-color: #F59E0B;
+}
+
+.weather-card.hot {
+    background: linear-gradient(135deg, #792E38, #491F36);
+    border-color: #F87171;
+}
+
+
+/* ==========================================
+   11. LEYENDA DE TEMPERATURAS
+========================================== */
+
+.temperature-legend {
+    position: relative;
+    z-index: 1;
+    margin-top: 32px;
+    padding-top: 23px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.temperature-legend h3 {
+    font-size: 17px;
+    color: #F1F5F9;
+    margin-bottom: 17px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+    font-size: 14px;
+    color: #D4E0ED;
+}
+
+.legend-item span {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.legend-item.cold span {
+    background: #3B82F6;
+}
+
+.legend-item.mild span {
+    background: #2DD4BF;
+}
+
+.legend-item.warm span {
+    background: #F59E0B;
+}
+
+.legend-item.hot span {
+    background: #F87171;
+}
+
+
+/* ==========================================
+   12. HISTORIAL
+========================================== */
+
+.history-section {
+    background: linear-gradient(145deg, #172E4B, #10243C);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.16);
+}
+
+.history-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #F1F5F9;
+}
+
+#history-list {
+    list-style: none;
+}
+
+#history-list li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#history-list li:last-child {
+    border-bottom: none;
+}
 
 .history-item {
     display: flex;
@@ -418,54 +436,200 @@ body {
     align-items: center;
     gap: 10px;
     padding: 12px 0;
-    border-bottom: 1px solid #E2E8F0;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .history-city {
     flex: 1;
     border: none;
     background: transparent;
-    color: #123B66;
+    color: #BBD9F5;
     text-align: left;
     cursor: pointer;
     font-size: 14px;
+    transition: 0.2s ease;
 }
 
 .history-city:hover {
+    color: var(--accent-color);
     text-decoration: underline;
 }
 
 .delete-history {
     border: none;
-    background-color: #FEE2E2;
-    color: #DC2626;
-    padding: 7px 10px;
-    border-radius: 7px;
+    background: rgba(220, 38, 38, 0.16);
+    color: #FCA5A5;
+    padding: 8px 11px;
+    border-radius: 8px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .delete-history:hover {
-    background-color: #FECACA;
+    background: rgba(220, 38, 38, 0.3);
+    transform: scale(1.05);
 }
 
-/* Botón de unidad seleccionado */
 
-.unit-selector button.active {
-    background-color: #123B66;
-    color: white;
-    border-color: #123B66;
+/* ==========================================
+   13. PIE DE PÁGINA
+========================================== */
+
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #8FA4BB;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    margin-top: 45px;
 }
 
-/* Mensajes */
 
-#status-message.error {
-    color: #DC2626;
+/* ==========================================
+   14. ANIMACIONES
+========================================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-#status-message.success {
-    color: #15803D;
+
+/* ==========================================
+   15. ACCESIBILIDAD
+========================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
 }
 
-#status-message.info {
-    color: #2563EB;
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   16. DISEÑO RESPONSIVE
+========================================== */
+
+@media (max-width: 850px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .history-section {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 25px 5%;
+    }
+
+    .container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .search-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #search-form {
+        width: 100%;
+    }
+
+    .unit-selector {
+        justify-content: flex-start;
+        align-self: flex-start;
+    }
+
+    .weather-card {
+        padding: 28px;
+    }
+
+    .weather-information h3 {
+        font-size: 60px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .container {
+        width: 93%;
+        margin: 22px auto;
+    }
+
+    #search-form {
+        flex-direction: column;
+    }
+
+    #search-button {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .unit-selector {
+        width: 100%;
+    }
+
+    .unit-selector button {
+        flex: 1;
+    }
+
+    .weather-card {
+        padding: 23px;
+        border-radius: 17px;
+    }
+
+    .weather-header h2 {
+        font-size: 24px;
+    }
+
+    .weather-information h3 {
+        font-size: 52px;
+    }
+
+    .history-section {
+        padding: 21px;
+    }
+
+    .footer {
+        margin-top: 25px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
